@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Channel Exporter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="side">
+      <header id="sideHeader">
+        <h1>Discord Channel Exporter</h1>
+        <div id="modeTag">starting…</div>
+      </header>
+
+      <section class="card" id="statusCard">
+        <div id="channelLabel" class="channel">—</div>
+        <div id="statusText" class="status">Waiting for Discord…</div>
+        <div id="countText" class="count">0 messages captured</div>
+      </section>
+
+      <section class="card">
+        <div class="btnrow">
+          <button id="btnStart" class="primary">Start Capture</button>
+          <button id="btnStop" class="danger" disabled>Stop</button>
+        </div>
+        <div class="btnrow">
+          <button id="btnServer">Export whole server</button>
+          <button id="btnCancelServer" class="danger" style="display:none">Cancel server export</button>
+        </div>
+        <div class="btnrow">
+          <button id="btnClear">Clear</button>
+          <button id="btnExport" class="success" disabled>Export JSON + Media</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Capture settings</h2>
+        <label for="cutoff">Stop after date (inclusive) <span class="mutedNote">empty = no limit</span>
+          <input type="date" id="cutoff">
+        </label>
+        <div class="grid2">
+          <label for="delayMin">Delay min (ms)
+            <input type="number" id="delayMin" min="300" max="60000" step="100">
+          </label>
+          <label for="delayMax">Delay max (ms)
+            <input type="number" id="delayMax" min="500" max="120000" step="100">
+          </label>
+          <label for="fraction">Scroll step (0.3–0.95)
+            <input type="number" id="fraction" min="0.3" max="0.95" step="0.05">
+          </label>
+          <label for="stallRetries">Recoveries → reload
+            <input type="number" id="stallRetries" min="1" max="10" step="1">
+          </label>
+        </div>
+        <label for="maxReloads">Max auto-reloads per run
+          <input type="number" id="maxReloads" min="1" max="20" step="1">
+        </label>
+        <label class="check"><input type="checkbox" id="autoJump"> Auto-jump to oldest message on start</label>
+        <label class="check"><input type="checkbox" id="autoReload"> Auto-save + reload when stalls persist</label>
+        <label class="check"><input type="checkbox" id="autoForum"> Auto-continue forum thread crawl</label>
+        <label class="check"><input type="checkbox" id="autoResume"> Auto-resume after reload / restart</label>
+      </section>
+
+      <section class="card">
+        <h2>Output</h2>
+        <div id="outputDir" class="path" title="">…</div>
+        <div class="btnrow">
+          <button id="btnChooseDir">Choose…</button>
+          <button id="btnOpenDir">Open folder</button>
+        </div>
+        <div class="btnrow">
+          <button id="btnProcChannels" class="muted">Post-process Channels/DMs</button>
+          <button id="btnProcForum" class="muted">Post-process Forums</button>
+        </div>
+        <div class="mutedNote">Exports (.json + _media.txt) are saved here automatically. Post-processing merges parts and downloads media into <span class="mono">_processed/</span>.</div>
+      </section>
+
+      <section class="card grow">
+        <h2>Log</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+
+    <main id="browser">
+      <div id="navbar">
+        <button id="navBack" title="Back">◀</button>
+        <button id="navFwd" title="Forward">▶</button>
+        <button id="navReload" title="Reload page">⟳</button>
+        <input id="urlInput" spellcheck="false" placeholder="https://discord.com/channels/…  (accepts @me/ID or guild/channel IDs)">
+        <button id="navGo">Go</button>
+      </div>
+      <div id="viewWrap">
+        <!-- The Discord page is rendered by a WebContentsView owned by the main
+             process; the renderer only measures this area and reports bounds. -->
+        <div id="viewHint">Loading Discord… if the login page appears, log in inside this panel.<br>Your session persists across app restarts.</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

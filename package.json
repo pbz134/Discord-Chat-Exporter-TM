@@ -1,0 +1,42 @@
+{
+  "name": "discord-channel-exporter",
+  "productName": "Discord Channel Exporter",
+  "version": "1.0.0",
+  "description": "Standalone Discord channel/DM/forum exporter - captures via the embedded browser DOM, no token, no remote API.",
+  "main": "main.js",
+  "author": "local",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.discord.channel.exporter",
+    "productName": "Discord Channel Exporter",
+    "files": [
+      "main.js",
+      "preload-renderer.js",
+      "renderer/**/*",
+      "engine/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "DiscordChannelExporter-Portable-${version}.exe"
+    }
+  }
+}
