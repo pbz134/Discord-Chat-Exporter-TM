@@ -2,6 +2,8 @@
 Discord-Chat-Exporter-TM is a browser-based script that lets you export and download Discord DMs and servers without a user token.
 
 
+For an easier setup, use the package provided in the Releases. Otherwise for a manual setup, follow the instructions below.
+
 Tutorial ENGLISH:
 - Install the TamperMonkey addon in your browser
 
